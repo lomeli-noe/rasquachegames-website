@@ -19,20 +19,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Ultra&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="hero">
-    <img class="hero-title" src="assets/img/title-card.jpg" width="1600" height="902"
-         alt="El Guardián del Barrio Bravo: the title in red wood-type letters above a silver, gold and teal lucha mask">
-    <p class="hook lettering">A lost El Santo movie you can play.</p>
+    <picture>
+      <source media="(max-width: 760px)" srcset="assets/img/hero-bestia-mobile.jpg" width="941" height="1672">
+      <img class="hero-art" src="assets/img/hero-undead-queen.jpg" width="1672" height="941" fetchpriority="high"
+           alt="The masked Guardián squares up in a moonlit barrio street as a horde of zombies and La Bestia, the undead queen with a golden spiked halo, close in behind him">
+    </picture>
+    <h1 class="game-title">El Guardián del Barrio Bravo</h1>
+    <p class="hook extrude">A lost El Santo movie you can play.</p>
     <p class="tagline">Anyone can wear the mask.</p>
     <nav class="cta">
       <a class="btn btn-red" href="#trailer">Watch the trailer</a>
       <a class="btn btn-teal" href="#updates">Get updates</a>
     </nav>
+    <a class="press-start" href="#game">▼ Enter the barrio ▼</a>
   </header>
 
   <main>
@@ -52,13 +57,18 @@
     <section id="game" class="section">
       <h2 class="banner">The game</h2>
       <div class="about">
-        <img src="assets/img/still-mascarero.jpg" width="1600" height="896" loading="lazy"
+        <img class="frame" src="assets/img/still-mascarero.jpg" width="1600" height="896" loading="lazy"
              alt="The old mask-maker holds out his silver and gold lucha mask toward the viewer">
         <div class="about-text">
-          <p><b>1960s Mexico.</b> A barrio is under attack by creatures from its own folklore.</p>
+          <p class="lead">1960s Mexico. A barrio is under attack by creatures from its own folklore.</p>
           <p>The old mask-maker, the barrio’s last Guardián, can’t fight anymore. He hands his mask to an ordinary man, and guides him by walkie-talkie from his workshop.</p>
           <p>Real lucha moves: the Martinete, the Huracarrana, the Codazo. A barrio worth fighting for. And bosses from Mexican folklore who aren’t villains, but victims, waiting to be set free.</p>
-          <p class="meta">2D lucha brawler · Single-player · PC and Mac<br>Chapter 1 · January 2028</p>
+          <ul class="stats">
+            <li>2D lucha brawler</li>
+            <li>Single-player</li>
+            <li>PC and Mac</li>
+            <li class="release">Chapter 1 · January 2028</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -67,23 +77,23 @@
       <h2 class="banner">The barrio</h2>
       <div class="shots">
         <figure>
-          <img src="assets/img/shot-paletero.jpg" width="1600" height="893" loading="lazy"
-               alt="The Guardián kicks a zombie away from the paletero, who cheers beside his paleta cart">
+          <a class="shot-link" href="assets/img/shot-paletero.jpg"><img class="frame" src="assets/img/shot-paletero.jpg" width="1600" height="893" loading="lazy"
+               alt="The Guardián kicks a zombie away from the paletero, who cheers beside his paleta cart"></a>
           <figcaption>Defend the barrio</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/shot-mercado.jpg" width="1600" height="887" loading="lazy"
-               alt="The Guardián lands a Huracarrana on a zombie in front of the mercado">
+          <a class="shot-link" href="assets/img/shot-mercado.jpg"><img class="frame" src="assets/img/shot-mercado.jpg" width="1600" height="887" loading="lazy"
+               alt="The Guardián lands a Huracarrana on a zombie in front of the mercado"></a>
           <figcaption>Real lucha moves</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/shot-bestia.jpg" width="1600" height="887" loading="lazy"
-               alt="The Guardián kicks La Bestia, the crowned boss, in the church plaza at night">
+          <a class="shot-link" href="assets/img/shot-bestia.jpg"><img class="frame" src="assets/img/shot-bestia.jpg" width="1600" height="887" loading="lazy"
+               alt="The Guardián kicks La Bestia, the crowned boss, in the church plaza at night"></a>
           <figcaption>La Bestia</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/still-bestia.jpg" width="1600" height="903" loading="lazy"
-               alt="La Bestia in silhouette with a spiked crown-halo, arms raised over the barrio">
+          <a class="shot-link" href="assets/img/still-bestia.jpg"><img class="frame" src="assets/img/still-bestia.jpg" width="1600" height="903" loading="lazy"
+               alt="La Bestia in silhouette with a spiked crown-halo, arms raised over the barrio"></a>
           <figcaption>A threat from its own folklore</figcaption>
         </figure>
       </div>
@@ -92,11 +102,15 @@
     <section id="showcase" class="section">
       <h2 class="banner">Play it live</h2>
       <div class="showcase">
-        <img src="assets/img/poster.jpg" width="900" height="1164" loading="lazy"
-             alt="Vintage lucha movie poster: the Guardián in a fighting stance, La Bestia and zombies behind him">
+        <div class="poster-wrap">
+          <img src="assets/img/poster.jpg" width="900" height="1164" loading="lazy"
+               alt="Vintage lucha movie poster: the Guardián in a fighting stance, La Bestia and zombies behind him">
+          <div class="badge-wrap" aria-hidden="true"><div class="badge">Dec<br>9</div></div>
+        </div>
         <div class="showcase-text">
-          <p class="event lettering">SF Game Dev Holiday Party<br>+ Indie Arcade Expo</p>
-          <p>Wednesday, December 9, 5:30–9 pm<br>DNA Lounge, 375 11th St, San Francisco</p>
+          <p class="event extrude">SF Game Dev Holiday Party + Indie Arcade Expo</p>
+          <p class="when">Wednesday, December 9 · 5:30–9 pm</p>
+          <p>DNA Lounge, 375 11th St, San Francisco</p>
           <p>Come find the Guardián’s table and play the demo.</p>
         </div>
       </div>
@@ -118,11 +132,50 @@
 
   </main>
 
+  <dialog class="lightbox" aria-label="Screenshot viewer">
+    <figure class="lb-stage">
+      <img class="lb-img" src="" alt="">
+      <figcaption class="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-prev" aria-label="Previous screenshot">◀</button>
+    <button type="button" class="lb-btn lb-next" aria-label="Next screenshot">▶</button>
+    <button type="button" class="lb-btn lb-close" aria-label="Close" autofocus>✕</button>
+    <p class="lb-count" aria-live="polite"></p>
+  </dialog>
+
   <footer class="footer">
-    <p class="studio lettering">A Rasquache game</p>
+    <p class="studio extrude">A Rasquache game</p>
     <p><a href="mailto:noe.lomeli.g@gmail.com">noe.lomeli.g@gmail.com</a> · <a href="https://youtu.be/8A8luIHHU-o">Trailer on YouTube</a></p>
     <p class="fine">© 2026 Rasquache. El Guardián del Barrio Bravo.</p>
   </footer>
 
+  <script>
+    /* Screenshot lightbox: click a screenshot to view it full-size; arrows or ← → to flip, Esc to close. */
+    (() => {
+      const links = [...document.querySelectorAll('.shot-link')];
+      const dlg = document.querySelector('.lightbox');
+      if (!links.length || !dlg || !dlg.showModal) return;
+      const img = dlg.querySelector('.lb-img'), cap = dlg.querySelector('.lb-cap'), count = dlg.querySelector('.lb-count');
+      let i = 0;
+      const show = (n) => {
+        i = (n + links.length) % links.length;
+        const a = links[i];
+        img.src = a.href;
+        img.alt = a.querySelector('img').alt;
+        cap.textContent = a.closest('figure').querySelector('figcaption').textContent;
+        count.textContent = `${i + 1} / ${links.length}`;
+        img.classList.remove('hit'); void img.offsetWidth; img.classList.add('hit');
+      };
+      links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
+      dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
+      dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
+      dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') show(i - 1);
+        if (e.key === 'ArrowRight') show(i + 1);
+      });
+    })();
+  </script>
 </body>
 </html>
