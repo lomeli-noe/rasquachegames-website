@@ -100,19 +100,55 @@
     </section>
 
     <section id="showcase" class="section">
-      <h2 class="banner">Play it live</h2>
+      <h2 class="banner">El Guardián takes San Francisco</h2>
       <div class="showcase">
         <div class="poster-wrap">
           <img src="assets/img/poster.jpg" width="900" height="1164" loading="lazy"
                alt="Vintage lucha movie poster: the Guardián in a fighting stance, La Bestia and zombies behind him">
-          <div class="badge-wrap" aria-hidden="true"><div class="badge">Dec<br>9</div></div>
+          <div class="badge-wrap" aria-hidden="true"><div class="badge">Top<br>20</div></div>
         </div>
         <div class="showcase-text">
           <p class="event extrude">SF Game Dev Holiday Party + Indie Arcade Expo</p>
-          <p class="when">Wednesday, December 9 · 5:30–9 pm</p>
-          <p>DNA Lounge, 375 11th St, San Francisco</p>
-          <p>Come find the Guardián’s table and play the demo.</p>
+          <p class="when">December 9, 2026 · DNA Lounge, San Francisco</p>
+          <p>To close out the year, El Guardián del Barrio Bravo was selected as one of just 20 indie games to showcase at the SF Game Development and Unity holiday party. Far more developers applied than there were spots, so getting a station was already a win.</p>
+          <ul class="stats">
+            <li>18 players</li>
+            <li>4.5 / 5 stars</li>
+            <li>10 five-star ratings</li>
+          </ul>
         </div>
+      </div>
+
+      <div class="expo-photos">
+        <figure>
+          <a class="shot-link" href="assets/img/expo-player.jpg"><img class="frame" src="assets/img/expo-player.jpg" width="1600" height="1200" loading="lazy"
+               alt="A smiling player in headphones holds a PS4 controller at station 19 of the SF Indie Arcade Expo, the crowd behind her"></a>
+          <figcaption>Station 19</figcaption>
+        </figure>
+        <figure>
+          <a class="shot-link" href="assets/img/expo-booth.jpg"><img class="frame" src="assets/img/expo-booth.jpg" width="1200" height="1600" loading="lazy"
+               alt="Noé at his station at the SF Indie Arcade Expo, beside the framed El Guardián del Barrio Bravo movie poster"></a>
+          <figcaption>The rasquache booth</figcaption>
+        </figure>
+        <figure>
+          <a class="shot-link" href="assets/img/expo-title.jpg"><img class="frame" src="assets/img/expo-title.jpg" width="1600" height="1200" loading="lazy"
+               alt="The game's title screen on a laptop at the expo, a Unity logo glowing on the wall behind it"></a>
+          <figcaption>Press start</figcaption>
+        </figure>
+      </div>
+
+      <div class="recap">
+        <p>18 people picked up the controller, from first-timers to experienced gamers and fellow developers. Of the 15 who rated it, the game averaged 4.5 out of 5 stars, with 10 five-star ratings. Most players (9 of 12 who answered) said the difficulty felt just right.</p>
+        <p>The art and music got the most love all night. Players called out the visuals, the originality, and the story, and one player described it like this:</p>
+        <blockquote class="quote">
+          <p>“Absolutely love the art, this was a standout from across the room! Very unique.”</p>
+          <cite>Hank P.</cite>
+        </blockquote>
+        <p>Another player compared it to Splatterhouse on the Sega Genesis, which is exactly the classic beat ’em up energy I’m going for.</p>
+        <p>The honest feedback was just as valuable. Players noticed that character scaling looks off on bigger areas like the plaza, and that hits need more impact so every punch really lands. Both are now on my list.</p>
+        <p>The booth was rasquache all the way: a Mac, a DualShock 4, the lucha poster, and a two-color QR stand I designed and 3D printed myself.</p>
+        <p>A huge thank-you to SF Game Development and Unity for hosting, and to everyone who played, died, and jumped right back in.</p>
+        <p class="signoff extrude">Anyone can wear the mask.</p>
       </div>
     </section>
 
@@ -152,9 +188,10 @@
   <script>
     /* Screenshot lightbox: click a screenshot to view it full-size; arrows or ← → to flip, Esc to close. */
     (() => {
-      const links = [...document.querySelectorAll('.shot-link')];
+      const all = [...document.querySelectorAll('.shot-link')];
       const dlg = document.querySelector('.lightbox');
-      if (!links.length || !dlg || !dlg.showModal) return;
+      if (!all.length || !dlg || !dlg.showModal) return;
+      let links = all; /* flips within the clicked gallery only (screenshots vs. expo photos) */
       const img = dlg.querySelector('.lb-img'), cap = dlg.querySelector('.lb-cap'), count = dlg.querySelector('.lb-count');
       let i = 0;
       const show = (n) => {
@@ -166,7 +203,11 @@
         count.textContent = `${i + 1} / ${links.length}`;
         img.classList.remove('hit'); void img.offsetWidth; img.classList.add('hit');
       };
-      links.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); show(n); dlg.showModal(); }));
+      all.forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        links = [...a.closest('.shots, .expo-photos').querySelectorAll('.shot-link')];
+        show(links.indexOf(a)); dlg.showModal();
+      }));
       dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
       dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
       dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());

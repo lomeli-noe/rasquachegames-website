@@ -405,6 +405,74 @@ main { counter-reset: round; }
   text-shadow: 2px 2px 0 var(--outline);
 }
 
+/* Expo recap: photo strip + write-up */
+.showcase-text .stats { margin-top: 8px; }
+.expo-photos {
+  display: grid;
+  grid-template-columns: 4fr 3fr 4fr;
+  gap: 36px;
+  align-items: center;
+  margin: 64px 0 56px;
+}
+.expo-photos figure { position: relative; margin: 0; transform: rotate(-1.5deg); transition: transform .2s ease; }
+.expo-photos figure:nth-child(2) { transform: rotate(1.5deg); }
+.expo-photos figure:hover { transform: rotate(0) scale(1.03); z-index: 1; }
+.expo-photos img { display: block; width: 100%; height: auto; }
+.expo-photos figure:nth-child(1) .frame { box-shadow: 0 0 0 3px var(--cream), 10px 10px 0 3px var(--teal); }
+.expo-photos figure:nth-child(2) .frame { box-shadow: 0 0 0 3px var(--cream), 10px 10px 0 3px var(--gold); }
+.expo-photos figure:nth-child(3) .frame { box-shadow: 0 0 0 3px var(--cream), 10px 10px 0 3px var(--rosa); }
+.expo-photos figcaption {
+  position: absolute;
+  left: -10px;
+  bottom: -18px;
+  font-family: var(--action);
+  font-size: 22px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--outline);
+  background: var(--red);
+  border: 3px solid var(--outline);
+  padding: 8px 14px 6px;
+  transform: rotate(-3deg);
+  box-shadow: 4px 4px 0 var(--outline);
+}
+.recap { max-width: 720px; margin: 0 auto; }
+.recap p { margin: 0 0 16px; color: var(--cream-dim); }
+.quote {
+  margin: 28px 0;
+  padding: 22px 26px;
+  background: var(--night-2);
+  border: 4px solid var(--outline);
+  border-left: 10px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--red-dk);
+  transform: rotate(-1deg);
+}
+.quote p {
+  margin: 0 0 10px;
+  font-family: var(--heading);
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.2;
+  color: var(--cream) !important;
+  text-shadow: 3px 3px 0 var(--outline);
+  text-wrap: balance;
+}
+.quote cite {
+  font-family: var(--action);
+  font-style: normal;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+}
+.quote cite::before { content: "— "; }
+.recap .signoff {
+  margin-top: 30px;
+  text-align: center;
+  font-size: clamp(28px, 3.4vw, 40px);
+  transform: rotate(-1.5deg);
+}
+
 /* Signup: a game dialog box */
 .updates-intro { text-align: center !important; max-width: 620px; margin: 0 auto 32px; color: var(--cream-dim); }
 .signup {
@@ -477,6 +545,9 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .badge { width: 92px; height: 92px; font-size: 24px; }
   .badge-wrap { right: -14px; bottom: -22px; }
   .showcase-text { text-align: center !important; }
+  .showcase-text .stats { justify-content: center; }
+  .expo-photos { grid-template-columns: 1fr; gap: 52px; margin: 52px 0 44px; }
+  .expo-photos figure:nth-child(2) { max-width: 78%; margin: 0 auto; }
   .banner { font-size: 30px; padding: 24px 30px 20px; margin-bottom: 34px; min-width: 0; }
   .hook { font-size: 32px; }
   .game-title { -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--outline); }
