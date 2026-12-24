@@ -574,7 +574,8 @@ main { counter-reset: round; }
   text-wrap: balance;
 }
 .post-card h2 a { color: var(--cream); text-decoration: none; text-shadow: 3px 3px 0 var(--outline); }
-.post-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+/* z-index keeps this click layer above the tilted (transformed) image and tag, which would otherwise paint over it */
+.post-card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
 .post-card h2 a:focus-visible { outline: none; }
 .post-card:has(h2 a:focus-visible) { outline: 3px solid var(--teal-hi); outline-offset: 6px; }
 .post-card p { margin: 0 0 18px; color: var(--cream-dim); }
