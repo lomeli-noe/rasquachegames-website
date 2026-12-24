@@ -226,6 +226,7 @@ main { counter-reset: round; }
 }
 /* Pages outside the fight card (blog) set their own kicker: data-kicker="…" */
 .section[data-kicker]::before { content: "— " attr(data-kicker) " —"; }
+:lang(es) .section:not([data-kicker])::before { content: "— Ronda " counter(round) " —"; }
 /* Torn-paper banner headings, like the combo counter */
 .banner {
   display: inline-block;
@@ -530,6 +531,10 @@ main { counter-reset: round; }
   border-color: var(--outline);
   box-shadow: 3px 3px 0 var(--outline);
 }
+/* Language switcher (EN / ES): a teal-outlined tag at the end of the nav */
+.site-nav ul .lang { margin-left: 8px; }
+.site-nav ul .lang a { border-color: var(--teal); color: var(--teal-hi); }
+.site-nav ul .lang a:hover { color: var(--outline); background: var(--teal-hi); border-color: var(--outline); text-shadow: none; }
 
 /* ---------- Blog ---------- */
 .page-intro { text-align: center !important; max-width: 620px; margin: 0 auto 48px; color: var(--cream-dim); }
