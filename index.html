@@ -25,6 +25,13 @@
 <body>
 
   <header class="hero">
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        <li><a href="./" aria-current="page">Home</a></li>
+        <li><a href="blog/">Blog</a></li>
+        <li><a href="#updates">Updates</a></li>
+      </ul>
+    </nav>
     <picture>
       <source media="(max-width: 760px)" srcset="assets/img/hero-bestia-mobile.jpg" width="941" height="1672">
       <img class="hero-art" src="assets/img/hero-undead-queen.jpg" width="1672" height="941" fetchpriority="high"
@@ -116,39 +123,8 @@
             <li>4.5 / 5 stars</li>
             <li>10 five-star ratings</li>
           </ul>
+          <p class="more"><a class="btn btn-teal" href="blog/sf-indie-arcade-expo-2026/">Read the full recap</a></p>
         </div>
-      </div>
-
-      <div class="expo-photos">
-        <figure>
-          <a class="shot-link" href="assets/img/expo-player.jpg"><img class="frame" src="assets/img/expo-player.jpg" width="1600" height="1200" loading="lazy"
-               alt="A smiling player in headphones holds a PS4 controller at station 19 of the SF Indie Arcade Expo, the crowd behind her"></a>
-          <figcaption>Station 19</figcaption>
-        </figure>
-        <figure>
-          <a class="shot-link" href="assets/img/expo-booth.jpg"><img class="frame" src="assets/img/expo-booth.jpg" width="1200" height="1600" loading="lazy"
-               alt="Noé at his station at the SF Indie Arcade Expo, beside the framed El Guardián del Barrio Bravo movie poster"></a>
-          <figcaption>The rasquache booth</figcaption>
-        </figure>
-        <figure>
-          <a class="shot-link" href="assets/img/expo-title.jpg"><img class="frame" src="assets/img/expo-title.jpg" width="1600" height="1200" loading="lazy"
-               alt="The game's title screen on a laptop at the expo, a Unity logo glowing on the wall behind it"></a>
-          <figcaption>Press start</figcaption>
-        </figure>
-      </div>
-
-      <div class="recap">
-        <p>18 people picked up the controller, from first-timers to experienced gamers and fellow developers. Of the 15 who rated it, the game averaged 4.5 out of 5 stars, with 10 five-star ratings. Most players (9 of 12 who answered) said the difficulty felt just right.</p>
-        <p>The art and music got the most love all night. Players called out the visuals, the originality, and the story, and one player described it like this:</p>
-        <blockquote class="quote">
-          <p>“Absolutely love the art, this was a standout from across the room! Very unique.”</p>
-          <cite>Hank P.</cite>
-        </blockquote>
-        <p>Another player compared it to Splatterhouse on the Sega Genesis, which is exactly the classic beat ’em up energy I’m going for.</p>
-        <p>The honest feedback was just as valuable. Players noticed that character scaling looks off on bigger areas like the plaza, and that hits need more impact so every punch really lands. Both are now on my list.</p>
-        <p>The booth was rasquache all the way: a Mac, a DualShock 4, the lucha poster, and a two-color QR stand I designed and 3D printed myself.</p>
-        <p>A huge thank-you to SF Game Development and Unity for hosting, and to everyone who played, died, and jumped right back in.</p>
-        <p class="signoff extrude">Anyone can wear the mask.</p>
       </div>
     </section>
 
@@ -181,42 +157,10 @@
 
   <footer class="footer">
     <p class="studio extrude">A Rasquache game</p>
-    <p><a href="mailto:noe.lomeli.g@gmail.com">noe.lomeli.g@gmail.com</a> · <a href="https://youtu.be/8A8luIHHU-o">Trailer on YouTube</a></p>
+    <p><a href="mailto:noe.lomeli.g@gmail.com">noe.lomeli.g@gmail.com</a> · <a href="blog/">Blog</a> · <a href="https://youtu.be/8A8luIHHU-o">Trailer on YouTube</a></p>
     <p class="fine">© 2026 Rasquache. El Guardián del Barrio Bravo.</p>
   </footer>
 
-  <script>
-    /* Screenshot lightbox: click a screenshot to view it full-size; arrows or ← → to flip, Esc to close. */
-    (() => {
-      const all = [...document.querySelectorAll('.shot-link')];
-      const dlg = document.querySelector('.lightbox');
-      if (!all.length || !dlg || !dlg.showModal) return;
-      let links = all; /* flips within the clicked gallery only (screenshots vs. expo photos) */
-      const img = dlg.querySelector('.lb-img'), cap = dlg.querySelector('.lb-cap'), count = dlg.querySelector('.lb-count');
-      let i = 0;
-      const show = (n) => {
-        i = (n + links.length) % links.length;
-        const a = links[i];
-        img.src = a.href;
-        img.alt = a.querySelector('img').alt;
-        cap.textContent = a.closest('figure').querySelector('figcaption').textContent;
-        count.textContent = `${i + 1} / ${links.length}`;
-        img.classList.remove('hit'); void img.offsetWidth; img.classList.add('hit');
-      };
-      all.forEach((a) => a.addEventListener('click', (e) => {
-        e.preventDefault();
-        links = [...a.closest('.shots, .expo-photos').querySelectorAll('.shot-link')];
-        show(links.indexOf(a)); dlg.showModal();
-      }));
-      dlg.querySelector('.lb-prev').addEventListener('click', () => show(i - 1));
-      dlg.querySelector('.lb-next').addEventListener('click', () => show(i + 1));
-      dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
-      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-      dlg.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') show(i - 1);
-        if (e.key === 'ArrowRight') show(i + 1);
-      });
-    })();
-  </script>
+  <script src="lightbox.js" defer></script>
 </body>
 </html>
