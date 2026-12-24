@@ -671,6 +671,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .site-nav { justify-content: center; padding: 14px 12px; }
   .site-nav .brand { font-size: 20px; text-align: center; }
   .site-nav ul a { font-size: 19px; padding: 7px 10px 5px; }
+  .site-nav ul { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
   .hero .site-nav { justify-content: center; }
   .showcase-text .more { margin-top: 26px; }
   .about { gap: 36px; }

@@ -9,7 +9,7 @@ A static site hosted on GitHub Pages. No build step: edit the HTML or `style.css
 - `index.html`: the homepage
 - `blog/index.html`: the blog list (newest post first)
 - `blog/<post-slug>/index.html`: one folder per post, served at `/blog/<post-slug>/`
-- `es/`: the Spanish version, a mirror of the pages above (`es/index.html`, `es/blog/…`). Every page links to its twin with the EN/ES button in the nav and `hreflang` tags in the `<head>`.
+- `es/`: the Spanish version, a mirror of the pages above (`es/index.html`, `es/blog/…`). Every page links to its twin with the English/Español button in the nav and `hreflang` tags in the `<head>`.
 - `lightbox.js`: click-to-enlarge viewer for screenshots and photos, shared by all pages
 - `style.css`: colors, fonts and layout (palette matches the game's HUD)
 - `assets/img/`: images (title card, screenshots, stills, poster, torn-paper banner, icons)
