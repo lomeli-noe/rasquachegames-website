@@ -751,10 +751,14 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .lb-stage {
   position: relative;
   margin: 0;
-  width: min(92vw, calc((100vh - 140px) * 16 / 9), 1400px);
 }
+/* Fit within the screen both ways, so tall (portrait) photos aren't cropped */
 .lb-img {
-  width: 100%;
+  display: block;
+  width: auto; height: auto;
+  max-width: min(92vw, 1400px);
+  max-height: calc(100vh - 140px);
+  max-height: calc(100dvh - 140px);
   border: 5px solid var(--outline);
   border-radius: 10px;
   box-shadow: 0 0 0 4px var(--cream), 14px 14px 0 4px var(--red), 0 30px 80px rgba(0,0,0,.7);
@@ -816,7 +820,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   pointer-events: none; /* full-width strip overlaps the prev/next buttons on mobile; let taps through */
 }
 @media (max-width: 760px) {
-  .lb-stage { width: 94vw; }
+  .lb-img { max-width: 94vw; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
   .lb-prev, .lb-next { top: auto; bottom: 14px; margin-top: 0; width: 50px; height: 50px; }
   .lb-prev { left: 16px; } .lb-next { right: 16px; }
   .lb-count { bottom: 26px; }
