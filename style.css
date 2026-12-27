@@ -480,6 +480,48 @@ main { counter-reset: round; }
 
 .showcase-text .more { margin: 30px 0 0; }
 
+/* ---------- How it's made ---------- */
+.made-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; max-width: 980px; margin: 0 auto 56px; }
+.made-card {
+  padding: 28px 30px 14px;
+  background: linear-gradient(180deg, var(--night-2), #222737);
+  border: 4px solid var(--outline);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 7px var(--outline), 10px 10px 0 var(--red-dk);
+  transform: rotate(-1deg);
+}
+.made-card-ai { box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 7px var(--outline), 10px 10px 0 var(--teal-dk); transform: rotate(1deg); }
+.made-card h3, .made-note h3 {
+  margin: 0 0 18px;
+  font-family: var(--action);
+  font-weight: normal;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--outline);
+}
+.made-card ul { list-style: none; margin: 0; padding: 0; }
+.made-card li { position: relative; padding-left: 30px; margin: 0 0 16px; color: var(--cream-dim); }
+.made-card li::before { content: "★"; position: absolute; left: 0; top: 0; color: var(--red-hi); text-shadow: 1px 1px 0 var(--outline); }
+.made-card-ai li::before { color: var(--teal-hi); }
+.made-card li strong { color: var(--cream); font-weight: 700; }
+.made-note {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 26px 30px 12px;
+  background: var(--night-2);
+  border: 4px solid var(--outline);
+  border-left: 10px solid var(--gold);
+  box-shadow: 8px 8px 0 var(--red-dk);
+}
+.made-note p { margin: 0 0 16px; color: var(--cream-dim); }
+.rasquache { text-align: center !important; max-width: 640px; margin: 60px auto 0; }
+.rasquache .word { margin: 0; font-size: clamp(40px, 6vw, 64px); line-height: 1; transform: rotate(-2deg); }
+.rasquache .def { margin: 18px 0 0; font-size: 21px; color: var(--cream); }
+.rasquache .signoff { margin: 30px 0 0; font-size: clamp(28px, 3.4vw, 40px); transform: rotate(-1.5deg); }
+
 /* ---------- Site nav ---------- */
 .site-nav {
   position: relative;
@@ -681,6 +723,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .badge-wrap { right: -14px; bottom: -22px; }
   .showcase-text { text-align: center !important; }
   .showcase-text .stats { justify-content: center; }
+  .made-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px; }
+  .made-card, .made-note { padding-left: 22px; padding-right: 22px; }
   .expo-photos { grid-template-columns: 1fr; gap: 52px; margin: 52px 0 44px; }
   .expo-photos figure:nth-child(2) { max-width: 78%; margin: 0 auto; }
   .banner { font-size: 30px; padding: 24px 30px 20px; margin-bottom: 34px; min-width: 0; }
