@@ -580,6 +580,9 @@ main { counter-reset: round; }
 .site-nav ul .lang a { border-color: var(--teal); color: var(--teal-hi); }
 .site-nav ul .lang a:hover { color: var(--outline); background: var(--teal-hi); border-color: var(--outline); text-shadow: none; }
 
+/* Mobile menu button (☰); only shown on phones, and only when JS is running */
+.nav-toggle { display: none; }
+
 /* ---------- Blog ---------- */
 .page-intro { text-align: center !important; max-width: 620px; margin: 0 auto 48px; color: var(--cream-dim); }
 .post-list { display: grid; gap: 48px; max-width: 920px; margin: 0 auto; }
@@ -718,6 +721,38 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .site-nav .brand { font-size: 20px; text-align: center; }
   .site-nav ul a { font-size: 19px; padding: 7px 10px 5px; }
   .site-nav ul { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  /* Hamburger menu: title left, ☰ right, links in a dropdown panel */
+  .js .site-nav { flex-wrap: nowrap; justify-content: space-between; }
+  .js .hero .site-nav { justify-content: flex-end; }
+  .js .site-nav .brand { text-align: left; font-size: 18px; }
+  .js .nav-toggle {
+    display: grid; place-content: center; gap: 5px; flex: none;
+    width: 50px; height: 50px; padding: 0; cursor: pointer;
+    background: var(--night-2);
+    border: 3px solid var(--outline);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 2px var(--cream), 3px 3px 0 var(--outline);
+  }
+  .js .nav-toggle span { display: block; width: 24px; height: 3px; background: var(--cream); border-radius: 2px; transition: transform .15s, opacity .15s; }
+  .js .site-nav.open .nav-toggle { background: var(--gold); }
+  .js .site-nav.open .nav-toggle span { background: var(--outline); }
+  .js .site-nav.open .nav-toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .js .site-nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+  .js .site-nav.open .nav-toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  .js .nav-toggle:focus-visible { outline: 3px solid var(--teal-hi); outline-offset: 3px; }
+  .js .site-nav ul {
+    display: none;
+    position: absolute; top: calc(100% - 4px); left: 12px; right: 12px; z-index: 20;
+    flex-direction: column; flex-wrap: nowrap; gap: 4px;
+    padding: 14px;
+    background: linear-gradient(180deg, var(--night-2), #222737);
+    border: 4px solid var(--outline);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 7px var(--outline), 8px 8px 0 var(--red-dk);
+  }
+  .js .site-nav.open ul { display: flex; }
+  .js .site-nav ul a { display: block; text-align: center; font-size: 24px; padding: 12px 10px 10px; }
+  .js .site-nav ul .lang { margin: 6px 0 0; }
   .hero .site-nav { justify-content: center; }
   .showcase-text .more { margin-top: 26px; }
   .about { gap: 36px; }

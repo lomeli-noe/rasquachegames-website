@@ -27,12 +27,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
   <header class="hero">
     <nav class="site-nav" aria-label="Sitio">
-      <ul>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Menú"><span></span><span></span><span></span></button>
+      <ul id="site-menu">
         <li><a href="./" aria-current="page">Inicio</a></li>
         <li><a href="blog/">Blog</a></li>
         <li><a href="#made">Cómo se hace</a></li>
@@ -174,7 +176,7 @@
     <section id="about" class="section">
       <h2 class="banner">Acerca de</h2>
       <div class="about about-me">
-        <img class="frame" src="../assets/img/about-noe.jpg" width="390" height="520" loading="lazy"
+        <img class="frame" src="../assets/img/about-noe.jpg" width="390" height="630" loading="lazy"
              alt="Noé Lomelí con una playera de El Guardián del Barrio Bravo">
         <div class="about-text">
           <p>Soy Noé Lomelí, ingeniero de software en el condado de Santa Cruz, California, y la única persona detrás de Rasquache.</p>
@@ -218,5 +220,6 @@
   </footer>
 
   <script src="../lightbox.js" defer></script>
+  <script src="../nav.js" defer></script>
 </body>
 </html>
