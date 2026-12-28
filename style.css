@@ -765,7 +765,6 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .made-grid { grid-template-columns: 1fr; gap: 40px; margin-bottom: 48px; }
   .made-card, .made-note { padding-left: 22px; padding-right: 22px; }
   .expo-photos { grid-template-columns: 1fr; gap: 52px; margin: 52px 0 44px; }
-  .expo-photos figure:nth-child(2) { max-width: 78%; margin: 0 auto; }
   .banner { font-size: 30px; padding: 24px 30px 20px; margin-bottom: 34px; min-width: 0; }
   .hook { font-size: 32px; }
   .game-title { -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--outline); }
