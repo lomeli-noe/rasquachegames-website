@@ -543,15 +543,14 @@ main { counter-reset: round; }
   font-family: var(--heading);
   font-size: 24px;
   line-height: 1;
-  letter-spacing: .5px;
+  letter-spacing: 1px;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--red-hi);
-  -webkit-text-stroke: 1.5px var(--cream);
-  paint-order: stroke fill;
-  text-shadow: 3px 3px 0 var(--outline);
+  /* Cream with a printed red offset (like the headlines): no outline, so it stays legible when small */
+  color: var(--cream);
+  text-shadow: 2px 2px 0 var(--red), 3px 3px 0 var(--outline);
 }
-.site-nav .brand:hover { color: var(--red-hi); transform: rotate(-1deg); }
+.site-nav .brand:hover { color: var(--gold); transform: rotate(-1deg); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
 .site-nav ul a {
   display: inline-block;
@@ -724,7 +723,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   /* Hamburger menu: title left, ☰ right, links in a dropdown panel */
   .js .site-nav { flex-wrap: nowrap; justify-content: space-between; }
   .js .hero .site-nav { justify-content: flex-end; }
-  .js .site-nav .brand { text-align: left; font-size: 18px; }
+  .js .site-nav .brand { text-align: left; font-size: 20px; line-height: 1.1; }
   .js .nav-toggle {
     display: grid; place-content: center; gap: 5px; flex: none;
     width: 50px; height: 50px; padding: 0; cursor: pointer;
