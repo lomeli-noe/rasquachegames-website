@@ -280,6 +280,8 @@ main { counter-reset: round; }
 }
 .about img { transform: rotate(-2deg); }
 .about-text p { margin: 0 0 16px; color: var(--cream-dim); }
+/* About: the photo is a small portrait, so cap it rather than upscale it */
+.about-me { grid-template-columns: minmax(0, 400px) 1fr; justify-content: center; max-width: 960px; margin: 0 auto; }
 .about-text .lead {
   font-family: var(--heading);
   font-size: clamp(24px, 2.8vw, 31px);
@@ -709,6 +711,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   body { font-size: 17px; }
   .section { padding: 48px 16px; }
   .about, .showcase, .shots, .post-card { grid-template-columns: 1fr; }
+  .about-me { grid-template-columns: 1fr; gap: 36px; }
+  .about-me img { width: 100%; max-width: 340px; justify-self: center; }
   .post-card { gap: 24px; padding: 22px; }
   .site-nav { justify-content: center; padding: 14px 12px; }
   .site-nav .brand { font-size: 20px; text-align: center; }
