@@ -14,6 +14,7 @@ A static site hosted on GitHub Pages. No build step: edit the HTML or `style.css
 - `nav.js`: the ☰ menu button on phones, shared by all pages (desktop shows the full menu)
 - `style.css`: colors, fonts and layout (palette matches the game's HUD)
 - `assets/img/`: images (title card, screenshots, stills, poster, torn-paper banner, icons)
+- `assets/img/logo/`: the Rasquache Games studio logo (SVG): compact version top-left on the homepage, horizontal version in every footer
 - `CNAME`: tells GitHub Pages to serve the site at rasquachegames.com. Don't delete it.
 
 ## Services

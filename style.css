@@ -551,6 +551,11 @@ main { counter-reset: round; }
   text-shadow: 2px 2px 0 var(--red), 3px 3px 0 var(--outline);
 }
 .site-nav .brand:hover { color: var(--gold); transform: rotate(-1deg); }
+/* Studio logo, top-left over the homepage key art */
+.hero .site-nav:has(.studio-mark) { justify-content: space-between; }
+.studio-mark { display: block; flex: none; margin-right: auto; line-height: 0; transition: transform .15s; }
+.studio-mark img { display: block; width: auto; height: 52px; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.55)); }
+.studio-mark:hover { transform: rotate(-2deg) scale(1.04); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; }
 .site-nav ul a {
   display: inline-block;
@@ -698,12 +703,17 @@ main { counter-reset: round; }
   background: linear-gradient(180deg, transparent, rgba(0,0,0,.35));
 }
 .footer p { margin: 6px 0; }
-.footer .studio {
-  font-size: clamp(26px, 4vw, 38px);
+.footer .studio { margin: 0 0 20px; }
+.footer .studio-kicker {
+  display: block;
+  font-family: var(--action);
+  font-size: 18px;
+  letter-spacing: 3px;
   text-transform: uppercase;
-  margin-bottom: 16px;
-  transform: rotate(-2deg);
+  color: var(--cream-dim);
+  margin-bottom: 10px;
 }
+.footer .studio img { display: block; width: min(320px, 78vw); height: auto; margin: 0 auto; transform: rotate(-2deg); }
 
 /* Focus visible for keyboard users */
 a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline-offset: 4px; }
@@ -753,6 +763,8 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--teal-hi); outline
   .js .site-nav ul a { display: block; text-align: center; font-size: 24px; padding: 12px 10px 10px; }
   .js .site-nav ul .lang { margin: 6px 0 0; }
   .hero .site-nav { justify-content: center; }
+  .js .hero .site-nav:has(.studio-mark) { justify-content: space-between; }
+  .studio-mark img { height: 40px; }
   .showcase-text .more { margin-top: 26px; }
   .about { gap: 36px; }
   .shots { gap: 52px; }
